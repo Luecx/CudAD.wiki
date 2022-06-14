@@ -148,7 +148,6 @@ static void assign_input(Position&      p,
                          SArray<bool>&  output_mask,
                          int            id) {
 
-    constexpr static float phase_values[6] {0, 1, 1, 2, 4, 0};
 
     BB     bb {p.m_occupancy};
     int    idx = 0;
@@ -186,7 +185,12 @@ static void assign_input(Position&      p,
 
 Requires fields are: `Inputs` and `Outputs`. In this case it features a simple architecture with 768 inputs, 128 hidden neurons and one output neuron. The architecture can be adjusted inside get_layers(). Multiple layers can be added. Weight clamping can be enabled and much different layer types can be used.
 
-Beside the architecture, the way positions are mapped to inputs is relevant. An example loop is presented which uses the `index` function to copmute the index. Since the network only features 1 input, all sparse inputs are written to the first sparse input `in1` given.
+Beside the architecture, the way positions are mapped to inputs is relevant. An example loop is presented which uses the `index` function to copmute the index. Since the network only features 1 input, all sparse inputs are written to the first sparse input `in1` given. In the example above, the target which the network trains on is the average of the `p_target` which is the score from the dataset converted to a win-draw-loss ratio and the win-draw-loss score from the dataset. 
+
+```c++
+output(id)      = (p_target + w_target) / 2;
+output_mask(id) = true;
+```
 
 # Starting the training
 
