@@ -83,7 +83,7 @@ class YourConfig{
 
 public:
 static constexpr int   Inputs        = 12 * 64;
-static constexpr int   L2            = 64;
+static constexpr int   L2            = 128;
 static constexpr int   Outputs       = 1;
 static constexpr float SigmoidScalar = 2.5 / 400;
 
