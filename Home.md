@@ -37,19 +37,19 @@ r2qr1k1/1p1n1pB1/p5pp/2p2b2/2P5/1P2nN1P/P2QBPP1/3RR1K1 w - - 1 16 [0.5] 32
 
 In order to be able to use the text files inside the CudAD code, one needs to convert them to binary pucks. Luckily CudAD features functions to convert this. To read any text file, one can use: 
 
-```
+```c++
 DataSet ds = read<TEXT>(path_to_your_file);
 ```
 
 Writing the dataset to binary format is as simple as:
 
-```
+```c++
 write(ds, path_to_your_output_file);
 ```
 
 `read` and `write` both accept one more optional argument which specify the amount of data to read and write. Reading binary dataset which have been written using the `write` function can be read using `read<BINARY>(path_to_your_file)`. The first step should be to adjust the main.cpp and run:
 
-```
+```c++
 init();
 
 DataSet ds = read<TEXT>(path_to_your_file);
@@ -60,7 +60,7 @@ close();
 
 for all the text files you provided. The second step of data generation is the shuffling which shuffles the produced binpacks. This can be done using:
 
-```
+```c++
 init();
 
 std::vector<std::string> input_files{};
@@ -78,7 +78,7 @@ Here the second argument is a template output file name. The code will search fo
 
 CudAD works around specifying a config for your engine / tuning run. The configs which describe the network architecture, the optimiser to use, learning schedule etc. can be found within `/src/arch/`. Ideally you should write your own config. A very simple config would look like this:
 
-```
+```c++
 class YourConfig{
 
 public:
@@ -191,7 +191,7 @@ Beside the architecture, the way positions are mapped to inputs is relevant. An 
 # Starting the training
 
 The config can be plugged into the trainer class:
-```
+```c++
 const string output    = "../resources/runs/experiment_1/";
 
 vector<string> files {};
